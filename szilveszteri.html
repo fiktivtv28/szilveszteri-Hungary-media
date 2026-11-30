@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungary Media Group – Szilveszter 2026 / 2027</title>
+    <style>
+        /* Globális beállítások - szilveszteri arany-fekete VIP téma */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1f1708 0%, #0d0a04 55%, #050505 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Háttér effektek rétege (konfetti + tűzijáték) - nem akadályozza a kattintást */
+        .party-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        /* Hulló konfetti */
+        .confetti {
+            position: absolute;
+            top: -15px;
+            width: 8px;
+            height: 14px;
+            opacity: 0.85;
+            animation: confettiFall linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-15px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+
+        /* Tűzijáték szikra animáció */
+        .firework-spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: sparkFly 1.2s ease-out forwards;
+        }
+
+        @keyframes sparkFly {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Szilveszteri arany-fekete fejléc */
+        header {
+            background: linear-gradient(135deg, rgba(20, 15, 5, 0.95), rgba(66, 48, 12, 0.9), rgba(15, 12, 5, 0.96));
+            padding: 55px 20px;
+            text-align: center;
+            border-bottom: 5px solid #ffd700;
+            box-shadow: 0 8px 35px rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: #fff8dc;
+            text-shadow: 0 0 18px rgba(255, 215, 0, 0.8), 3px 3px 10px rgba(0, 0, 0, 0.95);
+            font-weight: 900;
+        }
+
+        /* Vállalati logó arany kerettel */
+        .company-logo img {
+            max-height: 150px;
+            width: auto;
+            border: 3px solid #ffd700;
+            border-radius: 6px;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.55);
+            background-color: #000000;
+        }
+
+        /* Fő tartalom elrendezése */
+        main {
+            padding: 45px 0;
+        }
+
+        /* Visszaszámláló 2027-ig */
+        .countdown-box {
+            background: linear-gradient(180deg, rgba(35, 26, 8, 0.92), rgba(15, 12, 5, 0.95));
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-bottom: 45px;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+        }
+
+        .countdown-title {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background-color: #090806;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 12px 18px;
+            min-width: 90px;
+            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.15);
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        .time-unit small {
+            color: #ffd700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .welcome-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-text {
+            font-size: 1.8rem;
+            color: #fff8dc;
+            line-height: 1.6;
+        }
+
+        .nye-badge {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 1.05rem;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 6px 15px;
+            border-radius: 20px;
+        }
+
+        /* Színes gombok rácsa arany szegéllyel */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .nav-btn {
+            display: block;
+            text-align: center;
+            padding: 16px 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.75);
+        }
+
+        /* Gombszínek */
+        .btn-green   { background-color: #005a32; color: #b9f6ca; }
+        .btn-cyan    { background-color: #006064; color: #84ffff; }
+        .btn-purple  { background-color: #311b92; color: #e1bee7; }
+        .btn-orange  { background-color: #bf360c; color: #ffcc80; }
+
+        /* Lenyíló csatornák szekció */
+        .channels-dropdown {
+            display: none;
+            background-color: rgba(18, 15, 8, 0.94);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+        }
+
+        .channels-dropdown.active {
+            display: block;
+        }
+
+        .channels-dropdown h3 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .channels-hint {
+            color: #e6c200;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        /* Egymás alatt elhelyezkedő csatorna logók */
+        .channel-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .channel-item {
+            background-color: #080705;
+            border: 1px solid #d4af37;
+            padding: 20px;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 8px;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .channel-item:hover {
+            border-color: #ffffff;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
+        }
+
+        .channel-item img {
+            max-width: 220px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .channel-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Kattintásra megjelenő csatornaleírás */
+        .channel-desc {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 215, 0, 0.35);
+            color: #fff8dc;
+            font-size: 1.15rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .channel-desc.show {
+            display: block;
+        }
+
+        /* Lenyíló információs dobozok (Műsorújság, Hírek, Rólunk) */
+        .info-panel {
+            display: none;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            background-color: rgba(18, 15, 8, 0.94);
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+        }
+
+        .info-panel.active {
+            display: block;
+        }
+
+        .info-panel h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffd700;
+        }
+
+        .info-panel p {
+            color: #fff8dc;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Lábléc */
+        footer {
+            border-top: 2px solid rgba(255, 215, 0, 0.35);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+            color: #d4af37;
+            font-size: 1rem;
+        }
+
+        /* Mobil nézet */
+        @media (max-width: 768px) {
+            .welcome-section { grid-template-columns: 1fr; text-align: center; }
+            .button-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.2rem; }
+            .time-unit { min-width: 70px; padding: 10px 12px; }
+            .time-unit span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Konfetti és tűzijáték konténere -->
+    <div class="party-container" id="partyContainer"></div>
+
+    <!-- Fejléc a vállalati logóval -->
+    <header>
+        <div class="container header-content">
+            <div>
+                <h1>Hungary Media<br>Group</h1>
+            </div>
+            <div class="company-logo">
+                <img src="média válalat logo.jpg" alt="Hungary Media Group Logó">
+            </div>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="container">
+
+        <!-- Szilveszteri visszaszámláló -->
+        <section class="countdown-box" id="countdownSection">
+            <div class="countdown-title" id="countdownTitle">🎆 Visszaszámlálás 2027-ig 🥂</div>
+            <div class="countdown-grid" id="countdownGrid">
+                <div class="time-unit">
+                    <span id="days">00</span>
+                    <small>Nap</small>
+                </div>
+                <div class="time-unit">
+                    <span id="hours">00</span>
+                    <small>Óra</small>
+                </div>
+                <div class="time-unit">
+                    <span id="minutes">00</span>
+                    <small>Perc</small>
+                </div>
+                <div class="time-unit">
+                    <span id="seconds">00</span>
+                    <small>Másodperc</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="welcome-section">
+            <div class="welcome-text">
+                Üdvözöljük a Hungary Media Group weboldalán!
+                <br>
+                <span class="nye-badge">🥂 Boldog Új Évet Kíván a HMG csapata! 🎆</span>
+            </div>
+            <!-- Színes gombok -->
+            <div class="button-grid">
+                <button type="button" class="nav-btn btn-green" onclick="toggleSection('channelsBox')">Csatornák</button>
+                <button type="button" class="nav-btn btn-cyan" onclick="toggleSection('scheduleBox')">Műsorújság</button>
+                <button type="button" class="nav-btn btn-purple" onclick="toggleSection('newsBox')">Hírek</button>
+                <button type="button" class="nav-btn btn-orange" onclick="toggleSection('aboutBox')">Rólunk</button>
+            </div>
+        </section>
+
+        <!-- Csatornák panel -->
+        <section id="channelsBox" class="channels-dropdown">
+            <h3>🎆 Csatornáink 🎆</h3>
+            <p class="channels-hint">(Kattints egy logóra a leírás megjelenítéséhez)</p>
+            <div class="channel-list">
+                <div class="channel-item">
+                    <img src="H1.jpg" alt="H1" onclick="toggleText(this)">
+                    <div class="channel-desc">H1 – Képújság</div>
+                </div>
+                <div class="channel-item">
+                    <img src="H2.jpg" alt="H2" onclick="toggleText(this)">
+                    <div class="channel-desc">H2 – Főcsatorna</div>
+                </div>
+                <div class="channel-item">
+                    <img src="H2+.jpg" alt="H2+" onclick="toggleText(this)">
+                    <div class="channel-desc">H2+ – Sorozat / Ismétlések</div>
+                </div>
+                <div class="channel-item">
+                    <img src="H3 FILM.jpg" alt="H3 Film" onclick="toggleText(this)">
+                    <div class="channel-desc">H3 Film – Film csatorna</div>
+                </div>
+                <div class="channel-item">
+                    <img src="H4 SPORT.jpg" alt="H4 Sport" onclick="toggleText(this)">
+                    <div class="channel-desc">H4 Sport – Sport csatorna</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Műsorújság panel -->
+        <section id="scheduleBox" class="info-panel">
+            <h2>Műsorújság</h2>
+            <p>Hamarosan elérhető....</p>
+        </section>
+
+        <!-- Hírek panel -->
+        <section id="newsBox" class="info-panel">
+            <h2>Hírek</h2>
+            <p>Itt találod a legfrissebb információt a csatornáról és mindenről.</p>
+        </section>
+
+        <!-- Rólunk panel -->
+        <section id="aboutBox" class="info-panel">
+            <h2>MI A HUNGARY MEDIA GROUP?</h2>
+            <p>
+                Célunk egy modern média-közösség kialakítása. Ezen az oldalon megtalálod a legfrissebb fiktív és valós műsorújságokat, csatornáink leírásait és a médiacsoport legfrissebb híreit.
+            </p>
+        </section>
+    </main>
+
+    <!-- Lábléc -->
+    <footer>
+        <p>🥂 HMG | 2026 – 2027 | Minden jog fenntartva! 🎆</p>
+    </footer>
+
+    <!-- JavaScript a panelekhez, visszaszámlálóhoz, konfettihez és tűzijátékhoz -->
+    <script>
+        function toggleSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            const isAlreadyOpen = target.classList.contains('active');
+
+            const allPanels = ['channelsBox', 'scheduleBox', 'newsBox', 'aboutBox'];
+            allPanels.forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+
+            if (!isAlreadyOpen) {
+                target.classList.add('active');
+            }
+        }
+
+        function toggleText(clickedImage) {
+            const textBox = clickedImage.nextElementSibling;
+            textBox.classList.toggle('show');
+        }
+
+        // Visszaszámláló 2027. január 1. 00:00:00-ig
+        function updateCountdown() {
+            const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdownTitle').textContent = '🎆🥂 BOLDOG ÚJ ÉVET 2027! 🥂🎆';
+                document.getElementById('countdownGrid').style.display = 'none';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Hulló arany-ezüst konfetti generálása
+        function createConfetti() {
+            const container = document.getElementById('partyContainer');
+            const colors = ['#ffd700', '#ffea00', '#ffffff', '#c0c0c0', '#ffab00'];
+
+            for (let i = 0; i < 35; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti');
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                piece.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(piece);
+            }
+        }
+
+        // Tűzijáték robbanások generálása
+        function launchFirework() {
+            const container = document.getElementById('partyContainer');
+            const colors = ['#ffd700', '#ff4081', '#00e5ff', '#76ff03', '#ffffff'];
+            const startX = Math.random() * 80 + 10; // vw
+            const startY = Math.random() * 45 + 10; // vh
+            const sparkColor = colors[Math.floor(Math.random() * colors.length)];
+
+            for (let i = 0; i < 18; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('firework-spark');
+                spark.style.left = startX + 'vw';
+                spark.style.top = startY + 'vh';
+                spark.style.backgroundColor = sparkColor;
+                spark.style.boxShadow = `0 0 8px ${sparkColor}`;
+
+                const angle = (Math.PI * 2 * i) / 18;
+                const distance = Math.random() * 80 + 40;
+                spark.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                spark.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+
+                container.appendChild(spark);
+                setTimeout(() => spark.remove(), 1200);
+            }
+        }
+
+        createConfetti();
+        setInterval(launchFirework, 1800);
+    </script>
+
+</body>
+</html>
